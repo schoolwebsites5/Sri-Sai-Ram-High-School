@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  /* Sri Sai Ram High School — Distinct Editorial Brand System */
+  --color-navy-950: #0a182f;
+  --color-navy-900: #0f2342;
+  --color-navy-800: #17325b;
+  --color-navy-700: #224476;
+
+  /* Heritage Gold — accents, rules, borders, or dark navy text ONLY (never white text on gold) */
+  --color-gold-600: #a87f29;
+  --color-gold-500: #c89b3c;
+  --color-gold-400: #d9b462;
+  --color-gold-200: #ebd8ab;
+  --color-gold-100: #f8f1df;
+
+  /* Teal Primary Actions (WCAG AA compliant with white text) */
+  --color-teal-700: #095f63;
+  --color-teal-600: #0d7a7e;
+  --color-teal-100: #e2f2f2;
+
+  /* Crisp Warm Off-White Surfaces */
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-subtle: #f2f1ec;
+
+  /* High-Contrast Inks & Borders */
+  --color-ink-900: #182230;
+  --color-ink-700: #334155;
+  --color-ink-600: #526071;
+  --color-border-subtle: #e4e2da;
+
+  /* Semantic WhatsApp button (mobile sticky bar icon/button only) */
+  --color-wa-600: #1a8f4a;
+  --color-wa-700: #14723b;
+
+  /* Typography */
+  --font-display: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-900);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-600);
+    outline-offset: 2px;
+  }
+
+  /* Native <dialog> modal scroll containment (no body overflow lock needed) */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(15, 35, 66, 0.68);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  /* Prevent double arrows on every native <select> */
+  select.ssr-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none;
+  }
+}
+
+/* Gentle marquee for notice ticker — pauses on hover & honors reduced motion */
+@keyframes notice-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-notice-marquee {
+  display: flex;
+  width: max-content;
+  animation: notice-marquee 34s linear infinite;
+}
+
+.animate-notice-marquee:hover,
+.animate-notice-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-notice-marquee {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal chip bars / thumbnail strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
