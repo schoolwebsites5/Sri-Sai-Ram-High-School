@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
     founderName: "Founder & Chairman (Name to be updated)",
     founderTitle: "Founder, Vidya Educational Society",
     founderBio:
-      "Founded in 1990 in Yousufguda, Hyderabad, Vidya Educational Society established Sri Sai Ram High School to deliver disciplined, accessible, and academically strong State Board education rooted in timeless values. Update this profile with verified biographical details before launch.",
+      "Founded in 1990 in Krishna Nagar, Hyderabad, Vidya Educational Society established Sri Sai Ram High School to deliver disciplined, accessible, and academically strong State Board education rooted in timeless values. Update this profile with verified biographical details before launch.",
     centralEmail: null as string | null,
     centralPhone: null as string | null,
     headOfficeAddress: null as string | null,

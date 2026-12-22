@@ -6,7 +6,7 @@ Use this handover checklist to collect every verified detail before swapping `sr
 
 ## 1. Production Domains (6 Total)
 - [ ] **Central Society** (`Vidya Educational Society`) domain (e.g., `vidyaeducationalsociety.org`)
-- [ ] **Yousufguda** branch domain
+- [ ] **Krishna Nagar** branch domain
 - [ ] **Venkatagiri** branch domain
 - [ ] **NBT Nagar** branch domain
 - [ ] **VV Nagar / Gayatri Nagar** branch domain
@@ -14,7 +14,7 @@ Use this handover checklist to collect every verified detail before swapping `sr
 
 ## 2. Establishment Years (`estYear`)
 - [x] **Vidya Educational Society**: `1990` (confirmed)
-- [x] **Yousufguda Campus**: `1990` (confirmed)
+- [x] **Krishna Nagar Campus**: `1990` (confirmed)
 - [ ] **Venkatagiri Campus**: confirm exact year *(currently `null` — badge hidden)*
 - [ ] **NBT Nagar Campus**: confirm exact year *(currently `null` — badge hidden)*
 - [ ] **VV Nagar / Gayatri Nagar Campus**: confirm exact year *(currently `null` — badge hidden)*
@@ -23,7 +23,7 @@ Use this handover checklist to collect every verified detail before swapping `sr
 ## 3. Society & Leadership Profiles
 - [ ] **Founder's full name, official title, short biography, and verified portrait** (JPG/PNG/WebP, ≥ 800px wide)
 - [ ] **Principal name, title, welcome message, and portrait** for each of the 5 campuses:
-  - [ ] Yousufguda
+  - [ ] Krishna Nagar
   - [ ] Venkatagiri
   - [ ] NBT Nagar
   - [ ] VV Nagar / Gayatri Nagar
@@ -31,7 +31,7 @@ Use this handover checklist to collect every verified detail before swapping `sr
 - [ ] Society head-office address, central phone, central email, and official social profile URLs (Facebook, Instagram, YouTube, LinkedIn)
 
 ## 4. Per-Branch Verified NAP, Hours & Maps
-For **each** of the 5 campuses (`yousufguda`, `venkatagiri`, `nbtnagar`, `gayatrinagar`, `kondapur`):
+For **each** of the 5 campuses (`krishnanagar`, `venkatagiri`, `nbtnagar`, `gayatrinagar`, `kondapur`):
 - [ ] Official full street address (with landmark & PIN code)
 - [ ] Verified admissions phone number (with `+91`)
 - [ ] Verified WhatsApp Business number (if enabled)
@@ -49,7 +49,7 @@ For **each** of the 5 campuses (`yousufguda`, `venkatagiri`, `nbtnagar`, `gayatr
 
 ## 6. Campus Photography (10–15 High-Res Photos per Campus)
 Upload directly via `/admin/gallery` (auto-compressed in-browser to **1600px full WebP** + **500px mobile thumbnail WebP**):
-- [ ] **Yousufguda** — 10–15 photos (exterior, classrooms, labs, library, ground, recent events)
+- [ ] **Krishna Nagar** — 10–15 photos (exterior, classrooms, labs, library, ground, recent events)
 - [ ] **Venkatagiri** — 10–15 photos
 - [ ] **NBT Nagar** — 10–15 photos
 - [ ] **VV Nagar / Gayatri Nagar** — 10–15 photos

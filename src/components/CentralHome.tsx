@@ -45,7 +45,7 @@ const HERO_SLIDES = [
     id: "legacy",
     tabLabel: "Legacy Since 1990",
     eyebrow: "Over Three Decades of Trust",
-    title: "Founded in Yousufguda in 1990, Built on Academic Integrity",
+    title: "Founded in Krishna Nagar in 1990, Built on Academic Integrity",
     subtitle:
       "Every Sri Sai Ram High School campus follows a shared values-first framework rooted in clear teaching, close mentorship, and parent partnership.",
     theme: "teal" as const,
@@ -75,7 +75,7 @@ export function CentralHome({
   careers: CareerOpening[];
 }) {
   const [heroIndex, setHeroIndex] = useState(0);
-  const [selectedBranchSlug, setSelectedBranchSlug] = useState<BranchSlug>("yousufguda");
+  const [selectedBranchSlug, setSelectedBranchSlug] = useState<BranchSlug>("krishnanagar");
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   const slide = HERO_SLIDES[heroIndex] ?? HERO_SLIDES[0];
@@ -196,13 +196,13 @@ export function CentralHome({
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-ink-600">
                   {SITE_CONFIG.society.name} began in {SITE_CONFIG.society.estYear} with the founding campus of{" "}
-                  <strong className="text-navy-900">{SITE_CONFIG.schoolDisplayName}</strong> in Yousufguda. Today, our network spans five campuses united by one Telangana State Board (SSC) academic framework, disciplined mentorship, and transparent communication with parents.
+                  <strong className="text-navy-900">{SITE_CONFIG.schoolDisplayName}</strong> in Krishna Nagar. Today, our network spans five campuses united by one Telangana State Board (SSC) academic framework, disciplined mentorship, and transparent communication with parents.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-4 lg:col-span-6">
                 {[
-                  { value: String(SITE_CONFIG.society.estYear), label: "Year Founded (Yousufguda)" },
+                  { value: String(SITE_CONFIG.society.estYear), label: "Year Founded (Krishna Nagar)" },
                   { value: `${yearsSinceFounding}+ Yrs`, label: "Educational Heritage" },
                   { value: "5", label: "Dedicated Hyderabad Campuses" },
                   { value: "TS SSC", label: "Nursery to Class X (English)" },

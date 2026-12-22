@@ -7,7 +7,7 @@
  * directly from this single file.
  *
  * Verified data policy:
- * - estYear is locked to 1990 for Yousufguda and Vidya Educational Society.
+ * - estYear is locked to 1990 for Krishna Nagar and Vidya Educational Society.
  * - estYear is null for the other 4 branches until management confirms them
  *   (the UI gracefully hides the Est. badge when null).
  * - Unverified addresses, phone numbers, emails, and relative travel times are
@@ -16,7 +16,7 @@
 
 export type SiteKey =
   | "central"
-  | "yousufguda"
+  | "krishnanagar"
   | "venkatagiri"
   | "nbtnagar"
   | "gayatrinagar"
@@ -34,7 +34,7 @@ export interface BranchRecord {
   shortName: string;
   locality: string;
   city: string;
-  /** Locked to 1990 for Yousufguda; null hides Est. badge until confirmed */
+  /** Locked to 1990 for Krishna Nagar; null hides Est. badge until confirmed */
   estYear: number | null;
   /** First hostname is primary canonical host for links & dev preview */
   hosts: readonly string[];
@@ -65,30 +65,30 @@ export const CENTRAL_SITE = {
 } as const;
 
 export const BRANCH_REGISTRY: Record<BranchSlug, BranchRecord> = {
-  yousufguda: {
-    slug: "yousufguda",
+  krishnanagar: {
+    slug: "krishnanagar",
     order: "01",
     schoolName: "Sri Sai Ram High School",
-    branchName: "Yousufguda",
-    shortName: "Yousufguda",
-    locality: "Yousufguda, Hyderabad",
+    branchName: "Krishna Nagar",
+    shortName: "Krishna Nagar",
+    locality: "Krishna Nagar, Hyderabad",
     city: "Hyderabad",
     estYear: 1990,
-    hosts: ["yousufguda.localhost:3000"],
+    hosts: ["krishnanagar.localhost:3000"],
     phone: null,
     whatsapp: null,
     email: null,
     address: null,
     officeHours: null,
-    directionsQuery: "Sri Sai Ram High School Yousufguda Hyderabad",
+    directionsQuery: "Sri Sai Ram High School Krishna Nagar Hyderabad",
     directionsUrl: null,
     mapEmbedUrl: null,
     gradesOffered: "Nursery to Class X (TS SSC)",
     principal: {
       name: null,
-      title: "Principal, Yousufguda Campus",
+      title: "Principal, Krishna Nagar Campus",
       message:
-        "Welcome to the flagship campus of Sri Sai Ram High School in Yousufguda. Since 1990, our educators have focused on strong academic foundations, disciplined habits, and close partnership with every family. Replace this welcome note with the Principal's verified message.",
+        "Welcome to the flagship campus of Sri Sai Ram High School in Krishna Nagar. Since 1990, our educators have focused on strong academic foundations, disciplined habits, and close partnership with every family. Replace this welcome note with the Principal's verified message.",
     },
     highlights: [
       "Founding campus established in 1990 under Vidya Educational Society",

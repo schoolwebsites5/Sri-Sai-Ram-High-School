@@ -28,9 +28,9 @@ Assign staff roles strictly in **`app_metadata`** (NEVER `user_metadata`):
   ```
 - **Branch Admin** (scoped strictly to one campus + Storage folder `{branch_slug}/...`):
   ```json
-  { "role": "branch_admin", "branch_slug": "yousufguda" }
+  { "role": "branch_admin", "branch_slug": "krishnanagar" }
   ```
-Valid `branch_slug` values: `yousufguda`, `venkatagiri`, `nbtnagar`, `gayatrinagar`, `kondapur`.
+Valid `branch_slug` values: `krishnanagar`, `venkatagiri`, `nbtnagar`, `gayatrinagar`, `kondapur`.
 
 ## 4. Production Rate Limiting (Replace Dev In-Memory Limiter)
 `src/lib/rate-limit.ts` uses an **in-memory `Map`**, which is suitable **only for local development** or a single long-lived Node process. Before production launch on Vercel/serverless/multi-region hosting, swap `checkEnquiryRateLimit()` for one of:

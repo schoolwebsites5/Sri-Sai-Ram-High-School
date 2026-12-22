@@ -85,7 +85,7 @@ Kept outside the project folder so no third-party visuals enter the repository:
 2. **Founding Legacy Strip (Since 1990):** Concise editorial timeline/narrative + static-rendered KPI counters (`35+ Years`, `5 Campuses`, `SSC Curriculum`, `Students & Alumni` — real numbers in HTML, never `0+`).
 3. **Shared Founder Bio:** Split asymmetric layout — portrait with warm heritage-gold framing accent on the left; founder's philosophy, educational vision, and concise credentials on the right.
 4. **Interactive 5-Branch Switcher & Cards:**
-   - Desktop: Left numbered selector (`01`–`05`: Yousufguda, Venkatagiri, NBT Nagar, VV Nagar / Gayatri Nagar, Kondapur) with `Est.` year + locality pill; Right live preview card showing campus photo, address snippet, phone, classes offered, and **`Visit Campus Website ↗`** (links directly to that branch's dedicated domain).
+   - Desktop: Left numbered selector (`01`–`05`: Krishna Nagar, Venkatagiri, NBT Nagar, VV Nagar / Gayatri Nagar, Kondapur) with `Est.` year + locality pill; Right live preview card showing campus photo, address snippet, phone, classes offered, and **`Visit Campus Website ↗`** (links directly to that branch's dedicated domain).
    - Mobile: Clean stacked/swipeable 5-card grid with `Visit Site`, `Call`, and `Directions` actions on every card.
 5. **Combined Highlights Gallery:** Curated 6–8 cross-branch event album cards linking to each branch's album or central `/highlights` gallery (see Gallery Spec below).
 6. **Central Notices & Careers:** Two-column panel — left: dated official notices/circulars (admissions dates, holiday/academic circulars, fee/disclosure PDFs pulled from active year config); right: active teaching & admin openings across campuses with branch tags + simple application trigger.
@@ -95,7 +95,7 @@ Kept outside the project folder so no third-party visuals enter the repository:
 
 ## 2. Branch Website Blueprint (Shared Template for 5 Domains)
 
-**Shared across:** Yousufguda · Venkatagiri · NBT Nagar · VV Nagar / Gayatri Nagar · Kondapur. Every campus renders from the same codebase driven by a per-branch config + Supabase data scoped by `branch_id`.
+**Shared across:** Krishna Nagar · Venkatagiri · NBT Nagar · VV Nagar / Gayatri Nagar · Kondapur. Every campus renders from the same codebase driven by a per-branch config + Supabase data scoped by `branch_id`.
 
 - **Utility Bar (Slim, Non-Scrolling Chaos):** Left: `Vidya Educational Society (Est. 1990) ← All Campuses` breadcrumb link; Right: branch phone + email + `Careers`.
 - **Main Navbar (5 items + 1 CTA):** `About` · `Academics` · `Admissions` · `Gallery` · `Achievements` + `Enquire Now` CTA (opens **on click only**, never auto-fires on load).
@@ -200,5 +200,5 @@ To eliminate mismatched admission years, stale copyrights, missing branch names,
 
 ## Pre-Code Approval Checklist
 - [ ] Confirm `activeAdmissionYear` and official Telangana SSC age-cutoff date for the initial launch.
-- [ ] Confirm exact canonical domain URLs and `Est.` years for each of the 5 branches (Yousufguda, Venkatagiri, NBT Nagar, VV Nagar/Gayatri Nagar, Kondapur).
+- [ ] Confirm exact canonical domain URLs and `Est.` years for each of the 5 branches (Krishna Nagar, Venkatagiri, NBT Nagar, VV Nagar/Gayatri Nagar, Kondapur).
 - [ ] Approve the Central Blueprint, Branch Blueprint, Supabase Gallery Spec, and Sri Sai Ram color/typography tokens above before scaffolding the app.

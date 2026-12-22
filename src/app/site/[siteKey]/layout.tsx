@@ -29,7 +29,7 @@ export async function generateMetadata({
       title: {
         absolute: `${SITE_CONFIG.society.name} | ${SITE_CONFIG.schoolDisplayName} Hyderabad`,
       },
-      description: `${SITE_CONFIG.society.name} (Est. ${SITE_CONFIG.society.estYear}) operates 5 campuses of ${SITE_CONFIG.schoolDisplayName} (${SITE_CONFIG.schoolSeoAlternateName}) in Yousufguda, Venkatagiri, NBT Nagar, VV Nagar / Gayatri Nagar, and Kondapur.`,
+      description: `${SITE_CONFIG.society.name} (Est. ${SITE_CONFIG.society.estYear}) operates 5 campuses of ${SITE_CONFIG.schoolDisplayName} (${SITE_CONFIG.schoolSeoAlternateName}) in Krishna Nagar, Venkatagiri, NBT Nagar, VV Nagar / Gayatri Nagar, and Kondapur.`,
       keywords: [
         SITE_CONFIG.schoolDisplayName,
         SITE_CONFIG.schoolSeoAlternateName,

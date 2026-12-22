@@ -66,7 +66,7 @@ export function AdminGalleryUploader() {
   const [signingIn, setSigningIn] = useState(false);
 
   // Create form state
-  const [branchSlug, setBranchSlug] = useState<BranchSlug>("yousufguda");
+  const [branchSlug, setBranchSlug] = useState<BranchSlug>("krishnanagar");
   const [academicYear, setAcademicYear] = useState<string>(SITE_CONFIG.currentAcademicYear);
   const [eventName, setEventName] = useState("");
   const [eventDate, setEventDate] = useState(() => new Date().toISOString().slice(0, 10));

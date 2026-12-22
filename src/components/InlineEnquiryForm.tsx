@@ -328,7 +328,7 @@ export function EnquiryForm({
             type="text"
             value={locality}
             onChange={(e) => setLocality(e.target.value)}
-            placeholder="e.g., Jubilee Hills, Yousufguda"
+            placeholder="e.g., Jubilee Hills, Krishna Nagar"
             className={inputClass}
           />
         </div>

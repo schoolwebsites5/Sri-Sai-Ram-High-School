@@ -14,7 +14,7 @@ create table if not exists public.branches (
   display_name text not null,
   school_name text not null default 'Sri Sai Ram High School',
   locality text not null,
-  est_year integer null, -- 1990 for Yousufguda; null until confirmed for others
+  est_year integer null, -- 1990 for Krishna Nagar; null until confirmed for others
   domain text null,
   phone text null,
   whatsapp text null,
@@ -33,7 +33,7 @@ create table if not exists public.branches (
 -- Seed canonical 5 branches (leave unverified phone/address/est_year as null)
 insert into public.branches (slug, display_name, locality, est_year, domain, sort_order)
 values
-  ('yousufguda',   'Yousufguda',               'Yousufguda, Hyderabad',               1990, 'yousufguda.localhost:3000',   1),
+  ('krishnanagar', 'Krishna Nagar',            'Krishna Nagar, Hyderabad',            1990, 'krishnanagar.localhost:3000', 1),
   ('venkatagiri',  'Venkatagiri',              'Venkatagiri, Hyderabad',              null, 'venkatagiri.localhost:3000',  2),
   ('nbtnagar',     'NBT Nagar',                'NBT Nagar, Banjara Hills, Hyderabad', null, 'nbtnagar.localhost:3000',     3),
   ('gayatrinagar', 'VV Nagar / Gayatri Nagar', 'VV Nagar / Gayatri Nagar, Hyderabad', null, 'gayatrinagar.localhost:3000', 4),

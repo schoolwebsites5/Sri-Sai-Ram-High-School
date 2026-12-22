@@ -45,7 +45,7 @@ function makePlaceholderPhotos(
 export const SAMPLE_GALLERY_EVENTS: GalleryEvent[] = [
   {
     id: "evt-yg-children-26",
-    branchSlug: "yousufguda",
+    branchSlug: "krishnanagar",
     academicYear: SITE_CONFIG.currentAcademicYear,
     eventName: "Children's Day Celebrations",
     slug: "childrens-day-celebrations",
@@ -125,7 +125,7 @@ export const SAMPLE_GALLERY_EVENTS: GalleryEvent[] = [
   },
   {
     id: "evt-yg-prepri-26",
-    branchSlug: "yousufguda",
+    branchSlug: "krishnanagar",
     academicYear: SITE_CONFIG.currentAcademicYear,
     eventName: "Pre-Primary Colours Day",
     slug: "pre-primary-colours-day",
@@ -141,7 +141,7 @@ export const SAMPLE_GALLERY_EVENTS: GalleryEvent[] = [
   },
   {
     id: "evt-yg-annual-25",
-    branchSlug: "yousufguda",
+    branchSlug: "krishnanagar",
     academicYear: "2025-26",
     eventName: "Annual Day Celebration",
     slug: "annual-day-celebration",
@@ -249,7 +249,7 @@ export async function loadGalleryEvents(options: {
 
           return {
             id: row.id,
-            branchSlug: (branchJoin?.slug || "yousufguda") as BranchSlug,
+            branchSlug: (branchJoin?.slug || "krishnanagar") as BranchSlug,
             academicYear: row.academic_year,
             eventName: row.event_name,
             slug: row.slug,
@@ -458,7 +458,7 @@ export function getSampleCareers(): CareerOpening[] {
   return [
     {
       id: "job-1",
-      branchSlug: "yousufguda",
+      branchSlug: "krishnanagar",
       role: "High School Mathematics Teacher (TS SSC)",
       department: "Academics",
       type: "Full-time",

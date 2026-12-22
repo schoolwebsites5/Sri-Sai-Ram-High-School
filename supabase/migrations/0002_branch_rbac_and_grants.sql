@@ -6,7 +6,7 @@
 -- Roles stored STRICTLY in server-managed Auth `app_metadata` (NEVER user_metadata):
 --   1. Super Admin:   {"role": "super_admin"}
 --        -> Full CRUD across all 5 branches, toggle `show_on_central`, read enquiries
---   2. Branch Admin:  {"role": "branch_admin", "branch_slug": "yousufguda"}
+--   2. Branch Admin:  {"role": "branch_admin", "branch_slug": "krishnanagar"}
 --        -> Scoped STRICTLY to their own branch across tables + Storage uploads/deletes
 --        -> CANNOT toggle `show_on_central` or reassign `branch_id`
 -- =============================================================================

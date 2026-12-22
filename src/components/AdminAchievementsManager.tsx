@@ -26,7 +26,7 @@ export function AdminAchievementsManager() {
   const [role, setRole] = useState<"super_admin" | "branch_admin" | null>(null);
   const [adminBranchSlug, setAdminBranchSlug] = useState<BranchSlug | null>(null);
 
-  const [branchSlug, setBranchSlug] = useState<BranchSlug>("yousufguda");
+  const [branchSlug, setBranchSlug] = useState<BranchSlug>("krishnanagar");
   const [academicYear, setAcademicYear] = useState<string>(SITE_CONFIG.currentAcademicYear);
   const [category, setCategory] = useState<AchievementCategory>("TS SSC");
   const [title, setTitle] = useState("");
