@@ -102,7 +102,7 @@ export function SiteHeader({
           href={homePath}
           className="flex min-w-0 items-center gap-3 focus-visible:rounded-lg"
         >
-          <SchoolCrest className="h-10 w-10 shrink-0" />
+          <SchoolCrest className="h-11 w-auto sm:h-12" priority />
           <div className="min-w-0">
             <p className="truncate font-display text-sm font-bold leading-tight text-navy-900 sm:text-base">
               {siteKey === "central"
@@ -170,7 +170,7 @@ export function SiteHeader({
           >
             <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
               <div className="flex min-w-0 items-center gap-2.5">
-                <SchoolCrest className="h-8 w-8 shrink-0" />
+                <SchoolCrest className="h-9 w-auto" />
                 <span className="truncate font-display text-sm font-bold text-navy-900">
                   {branch ? branch.shortName : "Society Hub"}
                 </span>

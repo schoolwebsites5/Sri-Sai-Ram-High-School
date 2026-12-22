@@ -56,7 +56,7 @@ export function SiteFooter({
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <SchoolCrest className="h-11 w-11 shrink-0" />
+              <SchoolCrest className="h-12 w-auto" onDark />
               <div>
                 <p className="font-display text-base font-bold text-white">
                   {siteKey === "central"

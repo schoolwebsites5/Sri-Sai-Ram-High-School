@@ -24,6 +24,7 @@ export function StructuredData({ siteKey }: { siteKey: SiteKey }) {
       name: CENTRAL_SITE.name,
       alternateName: [SITE_CONFIG.schoolDisplayName, SITE_CONFIG.schoolSeoAlternateName],
       url: canonicalBase,
+      logo: `${canonicalBase}/images/school-logo.png`,
       foundingDate: String(SITE_CONFIG.society.estYear),
       areaServed: {
         "@type": "City",
@@ -55,6 +56,7 @@ export function StructuredData({ siteKey }: { siteKey: SiteKey }) {
       name: `${branch.schoolName} — ${branch.branchName}`,
       alternateName: `${SITE_CONFIG.schoolSeoAlternateName} — ${branch.branchName}`,
       url: canonicalBase,
+      logo: `${canonicalBase}/images/school-logo.png`,
       parentOrganization: {
         "@type": "EducationalOrganization",
         name: CENTRAL_SITE.name,

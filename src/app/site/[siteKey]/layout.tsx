@@ -26,6 +26,7 @@ export async function generateMetadata({
 
   if (siteKey === "central") {
     return {
+      metadataBase: new URL(canonical),
       title: {
         absolute: `${SITE_CONFIG.society.name} | ${SITE_CONFIG.schoolDisplayName} Hyderabad`,
       },
@@ -38,12 +39,18 @@ export async function generateMetadata({
         "TS SSC high school",
       ],
       alternates: { canonical },
+      openGraph: {
+        title: `${SITE_CONFIG.society.name} | ${SITE_CONFIG.schoolDisplayName} Hyderabad`,
+        description: `${SITE_CONFIG.society.name} (Est. ${SITE_CONFIG.society.estYear}) operates 5 campuses of ${SITE_CONFIG.schoolDisplayName} in Hyderabad.`,
+        images: [{ url: "/images/school-logo.png", width: 780, height: 621, alt: `${SITE_CONFIG.schoolDisplayName} logo` }],
+      },
     };
   }
 
   const branch = BRANCH_REGISTRY[siteKey];
   const estClause = branch.estYear ? ` (Est. ${branch.estYear})` : "";
   return {
+    metadataBase: new URL(canonical),
     title: {
       absolute: `${branch.schoolName} — ${branch.branchName}`,
     },
@@ -55,6 +62,11 @@ export async function generateMetadata({
       `TS SSC school ${branch.shortName}`,
     ],
     alternates: { canonical },
+    openGraph: {
+      title: `${branch.schoolName} — ${branch.branchName}`,
+      description: `${branch.schoolName}, ${branch.branchName}${estClause} — ${SITE_CONFIG.curriculum.boardFull}.`,
+      images: [{ url: "/images/school-logo.png", width: 780, height: 621, alt: `${branch.schoolName} logo` }],
+    },
   };
 }
 

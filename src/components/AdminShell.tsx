@@ -32,7 +32,7 @@ export function AdminShell({
       <header className="border-b border-border-subtle bg-navy-900 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <SchoolCrest className="h-9 w-9 shrink-0" />
+            <SchoolCrest className="h-9 w-auto" onDark priority />
             <div>
               <p className="font-display text-sm font-bold sm:text-base">
                 Sri Sai Ram Staff Console

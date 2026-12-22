@@ -1,45 +1,49 @@
 import { Camera } from "lucide-react";
 
 /**
- * Original geometric crest mark for Vidya Educational Society / Sri Sai Ram High School.
- * Pure SVG vector — no third-party logos or assets.
+ * Official Sri Sai Ram High School crest (`/images/school-logo.png`, 780×621).
+ * Preserves the exact 1.256:1 aspect ratio (`object-contain`).
+ * Set `onDark` when placed on navy/dark surfaces so the ribbon & gold ring
+ * stay sharp with a clean white badge backing.
  */
-export function SchoolCrest({ className = "h-10 w-10" }: { className?: string }) {
+export function SchoolCrest({
+  className = "h-11 w-auto",
+  onDark = false,
+  priority = false,
+}: {
+  className?: string;
+  onDark?: boolean;
+  priority?: boolean;
+}) {
+  if (onDark) {
+    return (
+      <span className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-gold-500/40">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/school-logo.png"
+          alt="Sri Sai Ram High School emblem"
+          width={780}
+          height={621}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className={`object-contain ${className}`}
+        />
+      </span>
+    );
+  }
+
   return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M24 3L41 9.5V22.5C41 33.4 33.8 41.2 24 45C14.2 41.2 7 33.4 7 22.5V9.5L24 3Z"
-        fill="#0F2342"
-        stroke="#C89B3C"
-        strokeWidth="2.2"
-      />
-      <path
-        d="M24 9L35.5 13.4V22.2C35.5 29.8 30.6 35.6 24 38.6C17.4 35.6 12.5 29.8 12.5 22.2V13.4L24 9Z"
-        fill="#17325B"
-        stroke="#C89B3C"
-        strokeOpacity="0.45"
-        strokeWidth="1"
-      />
-      {/* Open book emblem */}
-      <path
-        d="M16 26.5C18.8 25.3 21.5 25.5 24 27C26.5 25.5 29.2 25.3 32 26.5V19.2C29.2 18 26.5 18.2 24 19.8C21.5 18.2 18.8 18 16 19.2V26.5Z"
-        fill="#FAF9F6"
-      />
-      <path d="M24 19.8V27" stroke="#0F2342" strokeWidth="1.2" />
-      {/* Subtle heritage star/lamp ray */}
-      <path
-        d="M24 12.2L25.2 15.1L28.2 15.4L25.9 17.3L26.6 20.1L24 18.6L21.4 20.1L22.1 17.3L19.8 15.4L22.8 15.1L24 12.2Z"
-        fill="#C89B3C"
-      />
-      {/* Bottom teal ribbon accent */}
-      <path d="M18 31.2H30" stroke="#0D7A7E" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/school-logo.png"
+      alt="Sri Sai Ram High School emblem"
+      width={780}
+      height={621}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      decoding="async"
+      className={`shrink-0 object-contain ${className}`}
+    />
   );
 }
 
@@ -79,7 +83,7 @@ const THEME_CLASSES: Record<
 
 /**
  * Clean geometric architectural placeholder slot labeled for future real campus
- * photography. Prevents using third-party/reference photos during Sprint 1.
+ * photography. Prevents using third-party/reference photos during development.
  */
 export function PhotoPlaceholder({
   label,
@@ -102,7 +106,6 @@ export function PhotoPlaceholder({
       role="img"
       aria-label={`${label}${sublabel ? ` — ${sublabel}` : ""}`}
     >
-      {/* Subtle geometric grid / architectural lines */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
         viewBox="0 0 400 260"
