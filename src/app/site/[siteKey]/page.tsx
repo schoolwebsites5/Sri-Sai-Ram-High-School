@@ -5,10 +5,14 @@ import {
   loadAchievements,
   loadGalleryEvents,
   loadNotices,
+  loadSitePhotos,
 } from "@/lib/data";
 import { CentralHome } from "@/components/CentralHome";
 import { BranchHome } from "@/components/BranchHome";
 import { StructuredData } from "@/components/StructuredData";
+
+// Revalidate quickly so photos/albums/notices uploaded via /admin appear live
+export const revalidate = 15;
 
 export default async function SiteHomePage({
   params,
@@ -21,9 +25,10 @@ export default async function SiteHomePage({
   }
 
   if (siteKey === "central") {
-    const [{ events, usingFallback }, notices] = await Promise.all([
+    const [{ events, usingFallback }, notices, sitePhotos] = await Promise.all([
       loadGalleryEvents({ siteKey: "central", featuredOnly: true }),
       loadNotices("central"),
+      loadSitePhotos("central"),
     ]);
     return (
       <>
@@ -33,17 +38,20 @@ export default async function SiteHomePage({
           usingFallback={usingFallback}
           notices={notices}
           careers={getSampleCareers()}
+          sitePhotos={sitePhotos}
         />
       </>
     );
   }
 
   const branch = getBranch(siteKey);
-  const [{ events, usingFallback }, notices, achievements] = await Promise.all([
-    loadGalleryEvents({ siteKey: branch.slug }),
-    loadNotices(branch.slug),
-    loadAchievements(branch.slug),
-  ]);
+  const [{ events, usingFallback }, notices, achievements, sitePhotos] =
+    await Promise.all([
+      loadGalleryEvents({ siteKey: branch.slug }),
+      loadNotices(branch.slug),
+      loadAchievements(branch.slug),
+      loadSitePhotos(branch.slug),
+    ]);
 
   return (
     <>
@@ -54,6 +62,7 @@ export default async function SiteHomePage({
         usingFallback={usingFallback}
         notices={notices}
         achievements={achievements}
+        sitePhotos={sitePhotos}
       />
     </>
   );

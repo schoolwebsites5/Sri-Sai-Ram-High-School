@@ -484,3 +484,46 @@ export function getBranchDisplayLabel(slug: BranchSlug | "central"): string {
   if (slug === "central") return "All Campuses";
   return ALL_BRANCHES.find((b) => b.slug === slug)?.branchName ?? slug;
 }
+
+/**
+ * Loads fixed website slot photos from `site_photos` table.
+ * - For a branch page: returns `{ [slotKey]: publicUrl }` for that branch.
+ * - For the central page: returns both `central` slots AND each branch's
+ *   `hero_exterior` keyed as `branch:{slug}:hero_exterior` for the switcher cards!
+ */
+export async function loadSitePhotos(
+  scope: SiteKey
+): Promise<Record<string, string>> {
+  const supabase = getSupabaseServerClient();
+  if (!supabase) return {};
+
+  try {
+    let query = supabase
+      .from("site_photos")
+      .select("scope, slot_key, public_url");
+
+    if (scope !== "central") {
+      query = query.eq("scope", scope);
+    }
+
+    const { data, error } = await query;
+    if (error || !data) return {};
+
+    const map: Record<string, string> = {};
+    for (const row of data) {
+      if (!row.public_url) continue;
+      if (scope === "central") {
+        if (row.scope === "central") {
+          map[row.slot_key] = row.public_url;
+        } else if (row.slot_key === "hero_exterior") {
+          map[`branch:${row.scope}:hero_exterior`] = row.public_url;
+        }
+      } else {
+        map[row.slot_key] = row.public_url;
+      }
+    }
+    return map;
+  } catch {
+    return {};
+  }
+}

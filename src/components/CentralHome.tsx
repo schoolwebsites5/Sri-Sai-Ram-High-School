@@ -34,6 +34,7 @@ import { PhotoPlaceholder } from "@/components/BrandMarks";
 const HERO_SLIDES = [
   {
     id: "admissions",
+    slotKey: "central_hero_1",
     tabLabel: `Admissions ${SITE_CONFIG.activeAdmissionYear}`,
     eyebrow: `Vidya Educational Society · Est. ${SITE_CONFIG.society.estYear}`,
     title: "Shaping Disciplined, Confident Learners Across 5 Hyderabad Campuses",
@@ -43,6 +44,7 @@ const HERO_SLIDES = [
   },
   {
     id: "legacy",
+    slotKey: "central_hero_2",
     tabLabel: "Legacy Since 1990",
     eyebrow: "Over Three Decades of Trust",
     title: "Founded in Krishna Nagar in 1990, Built on Academic Integrity",
@@ -53,6 +55,7 @@ const HERO_SLIDES = [
   },
   {
     id: "ssc",
+    slotKey: "central_hero_3",
     tabLabel: "TS SSC Excellence",
     eyebrow: `${SITE_CONFIG.curriculum.boardFull} · ${SITE_CONFIG.curriculum.medium}`,
     title: "Strong State Board Foundations From Pre-Primary to Class X",
@@ -68,11 +71,13 @@ export function CentralHome({
   usingFallback,
   notices,
   careers,
+  sitePhotos = {},
 }: {
   featuredEvents: GalleryEvent[];
   usingFallback: boolean;
   notices: NoticeItem[];
   careers: CareerOpening[];
+  sitePhotos?: Record<string, string>;
 }) {
   const [heroIndex, setHeroIndex] = useState(0);
   const [selectedBranchSlug, setSelectedBranchSlug] = useState<BranchSlug>("krishnanagar");
@@ -130,11 +135,20 @@ export function CentralHome({
 
             <div className="lg:col-span-5">
               <div className="aspect-[16/11] w-full overflow-hidden rounded-2xl border border-gold-500/35 shadow-2xl">
-                <PhotoPlaceholder
-                  label={slide.photoLabel}
-                  sublabel="1600×1100 WebP Campus Visual Slot"
-                  theme={slide.theme}
-                />
+                {sitePhotos[slide.slotKey] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={sitePhotos[slide.slotKey]}
+                    alt={slide.photoLabel}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <PhotoPlaceholder
+                    label={slide.photoLabel}
+                    sublabel="Upload via /admin/photos"
+                    theme={slide.theme}
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -235,11 +249,20 @@ export function CentralHome({
                     aria-hidden="true"
                   />
                   <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                    <PhotoPlaceholder
-                      label="Founder Portrait Slot"
-                      sublabel="Upload verified portrait before launch"
-                      theme="navy"
-                    />
+                    {sitePhotos["founder_portrait"] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={sitePhotos["founder_portrait"]}
+                        alt={SITE_CONFIG.society.founderName}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <PhotoPlaceholder
+                        label="Founder Portrait Slot"
+                        sublabel="Upload via /admin/photos"
+                        theme="navy"
+                      />
+                    )}
                   </div>
                 </div>
               </div>
@@ -349,16 +372,25 @@ export function CentralHome({
 
               <div className="lg:col-span-7">
                 <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm">
-                  <div className="relative aspect-[16/8] w-full">
-                    <PhotoPlaceholder
-                      label={`${SITE_CONFIG.schoolDisplayName} — ${activeBranch.branchName}`}
-                      sublabel={
-                        activeBranch.estYear
-                          ? `Est. ${activeBranch.estYear} · ${activeBranch.locality}`
-                          : activeBranch.locality
-                      }
-                      theme="navy"
-                    />
+                  <div className="relative aspect-[16/8] w-full overflow-hidden">
+                    {sitePhotos[`branch:${activeBranch.slug}:hero_exterior`] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={sitePhotos[`branch:${activeBranch.slug}:hero_exterior`]}
+                        alt={`${SITE_CONFIG.schoolDisplayName} — ${activeBranch.branchName}`}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <PhotoPlaceholder
+                        label={`${SITE_CONFIG.schoolDisplayName} — ${activeBranch.branchName}`}
+                        sublabel={
+                          activeBranch.estYear
+                            ? `Est. ${activeBranch.estYear} · ${activeBranch.locality}`
+                            : activeBranch.locality
+                        }
+                        theme="navy"
+                      />
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-7">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -423,13 +455,22 @@ export function CentralHome({
                   key={branch.slug}
                   className="flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface"
                 >
-                  <div className="aspect-[16/9] w-full">
-                    <PhotoPlaceholder
-                      label={branch.branchName}
-                      sublabel={branch.estYear ? `Est. ${branch.estYear}` : branch.locality}
-                      theme="navy"
-                      compact
-                    />
+                  <div className="aspect-[16/9] w-full overflow-hidden">
+                    {sitePhotos[`branch:${branch.slug}:hero_exterior`] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={sitePhotos[`branch:${branch.slug}:hero_exterior`]}
+                        alt={branch.branchName}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <PhotoPlaceholder
+                        label={branch.branchName}
+                        sublabel={branch.estYear ? `Est. ${branch.estYear}` : branch.locality}
+                        theme="navy"
+                        compact
+                      />
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-2">

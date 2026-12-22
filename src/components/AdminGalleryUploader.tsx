@@ -507,8 +507,20 @@ export function AdminGalleryUploader() {
                 Upload Event Album (Dual-Size WebP)
               </h1>
               <p className="mt-1 text-sm text-ink-600">
-                Generates a <strong>1600px full WebP</strong> + <strong>500px thumbnail WebP</strong> in the browser under{" "}
-                <code className="rounded bg-subtle px-1.5 py-0.5 text-xs">
+                Albums uploaded here appear on your branch&apos;s{" "}
+                <strong>Event Gallery</strong> page and the homepage{" "}
+                <strong>Campus Moments Gallery</strong> preview (and on the Central Society site only if a{" "}
+                <code className="rounded bg-subtle px-1 py-0.5 text-xs">super_admin</code> enables{" "}
+                <code className="rounded bg-subtle px-1 py-0.5 text-xs">show_on_central</code>).{" "}
+                Need to replace a fixed homepage <strong>Photo Slot</strong> (Hero, Classrooms, Labs, Principal)? Use the{" "}
+                <a href="/admin/photos" className="font-semibold text-teal-700 underline underline-offset-2">
+                  Site Photos
+                </a>{" "}
+                tab.
+              </p>
+              <p className="mt-1 text-xs text-ink-600">
+                Generates a <strong>1600px full WebP</strong> + <strong>500px thumbnail WebP</strong> under{" "}
+                <code className="rounded bg-subtle px-1.5 py-0.5 text-[11px]">
                   {STORAGE_BUCKET}/{branchSlug}/{academicYear}/{slugifySegment(eventName || "event-name")}/
                 </code>
               </p>

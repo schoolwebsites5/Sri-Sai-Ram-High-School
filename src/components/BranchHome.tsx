@@ -63,21 +63,25 @@ const WHY_CHOOSE_ITEMS = [
 
 const FACILITY_ITEMS = [
   {
+    slotKey: "facility_classrooms",
     title: "Bright Classrooms",
     caption: "Focused learning spaces arranged for clear visibility and student engagement.",
     theme: "navy" as const,
   },
   {
+    slotKey: "facility_labs",
     title: "Science & Computer Labs",
     caption: "Hands-on demonstrations supporting core Telangana State Board concepts.",
     theme: "teal" as const,
   },
   {
+    slotKey: "facility_library",
     title: "Library & Reading Corner",
     caption: "Age-appropriate books fostering comprehension, curiosity, and study habits.",
     theme: "gold" as const,
   },
   {
+    slotKey: "facility_ground",
     title: "Sports & Assembly Ground",
     caption: "Daily physical activity, games, and whole-school cultural celebrations.",
     theme: "slate" as const,
@@ -147,12 +151,14 @@ export function BranchHome({
   usingFallback,
   notices,
   achievements,
+  sitePhotos = {},
 }: {
   branch: BranchRecord;
   events: GalleryEvent[];
   usingFallback: boolean;
   notices: NoticeItem[];
   achievements: AchievementItem[];
+  sitePhotos?: Record<string, string>;
 }) {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const fullBranchTitle = `${branch.schoolName} — ${branch.branchName}`;
@@ -236,11 +242,20 @@ export function BranchHome({
 
             <div className="lg:col-span-5">
               <div className="aspect-[16/11] w-full overflow-hidden rounded-2xl border border-gold-500/35 shadow-2xl">
-                <PhotoPlaceholder
-                  label={`${branch.branchName} Campus Exterior`}
-                  sublabel="1600×1100 Real Campus Photo Slot"
-                  theme="teal"
-                />
+                {sitePhotos["hero_exterior"] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={sitePhotos["hero_exterior"]}
+                    alt={`${branch.schoolName} — ${branch.branchName} campus exterior`}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <PhotoPlaceholder
+                    label={`${branch.branchName} Campus Exterior`}
+                    sublabel="Upload via /admin/photos"
+                    theme="teal"
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -322,13 +337,23 @@ export function BranchHome({
                   key={item.title}
                   className="overflow-hidden rounded-2xl border border-border-subtle bg-canvas"
                 >
-                  <div className="aspect-[4/3] w-full">
-                    <PhotoPlaceholder
-                      label={item.title}
-                      sublabel={`${branch.shortName} photo slot`}
-                      theme={item.theme}
-                      compact
-                    />
+                  <div className="aspect-[4/3] w-full overflow-hidden">
+                    {sitePhotos[item.slotKey] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={sitePhotos[item.slotKey]}
+                        alt={`${item.title} — ${branch.branchName}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <PhotoPlaceholder
+                        label={item.title}
+                        sublabel="Upload via /admin/photos"
+                        theme={item.theme}
+                        compact
+                      />
+                    )}
                   </div>
                   <div className="p-5">
                     <h3 className="font-display text-base font-bold text-navy-900">
@@ -392,12 +417,21 @@ export function BranchHome({
             <div className="grid items-center gap-10 rounded-3xl border border-border-subtle bg-surface p-6 sm:p-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <div className="mx-auto aspect-[4/5] max-w-xs overflow-hidden rounded-2xl border border-gold-500/40">
-                  <PhotoPlaceholder
-                    label={`${branch.shortName} Principal Portrait`}
-                    sublabel="Upload verified portrait"
-                    theme="navy"
-                    compact
-                  />
+                  {sitePhotos["principal_portrait"] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={sitePhotos["principal_portrait"]}
+                      alt={branch.principal.name ?? `${branch.shortName} Principal`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <PhotoPlaceholder
+                      label={`${branch.shortName} Principal Portrait`}
+                      sublabel="Upload via /admin/photos"
+                      theme="navy"
+                      compact
+                    />
+                  )}
                 </div>
               </div>
               <div className="lg:col-span-8">

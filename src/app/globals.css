@@ -69,14 +69,18 @@
     overflow: hidden;
     overscroll-behavior: contain;
   }
+}
 
-  /* Prevent double arrows on every native <select> */
-  select.ssr-select {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: none;
-  }
+/* Prevent double arrows on every native <select> (outside @layer base for reliable override) */
+select.ssr-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+}
+
+select.ssr-select::picker-icon {
+  display: none !important;
 }
 
 /* Gentle marquee for notice ticker — pauses on hover & honors reduced motion */

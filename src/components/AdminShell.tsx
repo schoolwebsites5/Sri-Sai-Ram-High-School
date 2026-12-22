@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, Award, Bell, Images, LogOut } from "lucide-react";
+import { ArrowLeft, Award, Bell, Images, LayoutTemplate, LogOut } from "lucide-react";
 import { SchoolCrest } from "@/components/BrandMarks";
 import type { BranchSlug } from "@/config/branches";
 
 const ADMIN_TABS = [
-  { href: "/admin/gallery", label: "Gallery", icon: Images },
+  { href: "/admin/photos", label: "Site Photos", icon: LayoutTemplate },
+  { href: "/admin/gallery", label: "Event Gallery", icon: Images },
   { href: "/admin/notices", label: "Notices", icon: Bell },
   { href: "/admin/achievements", label: "Achievements", icon: Award },
 ];
